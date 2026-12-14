@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX Prime Medical | نموذج موقع شركات وعيادات — تطوير FOX Agency</title>
+  <meta name="description" content="نموذج حي تفاعلي لموقع شركات وعيادات ولاندينج بيدج عالي التحويل من تطوير FOX Agency — يشمل حاسبة تسعير فورية ونظام حجز مواعيد سحابي." />
+  <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-2: #F3F4F6;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E5E7EB;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --primary-soft: #F0FDFA;
+      --accent: #D9480F;
+      --shadow: 0 2px 8px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Alexandria', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .num { font-family: 'Plus Jakarta Sans', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+
+    /* Agency Showcase Ribbon */
+    .fox-ribbon { background: #0E1117; color: #E2E8F0; font-size: 12.5px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .fox-ribbon-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .fox-ribbon a { color: #FDBA74; font-weight: 700; text-decoration: none; }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .logo { font-family: 'Alexandria', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 9px; }
+    .logo-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 600; transition: color .15s; }
+    .nav-links a:hover { color: var(--primary); }
+    @media (max-width: 800px) { .nav-links { display: none; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: all .16s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 56px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .eyebrow { display: inline-block; background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(15,118,110,.22); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.24; margin-bottom: 16px; }
+    .hero p { font-size: 15.5px; color: var(--muted); margin-bottom: 26px; max-width: 540px; }
+    .hero-media { position: relative; }
+    .hero-media img { width: 100%; border-radius: 18px; object-fit: cover; aspect-ratio: 4 / 3; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .float-stat { position: absolute; bottom: -18px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow); display: flex; gap: 18px; }
+    .float-stat strong { display: block; font-size: 20px; color: var(--primary); }
+    .float-stat span { font-size: 11.5px; color: var(--muted); }
+
+    /* Sections */
+    .sec { padding: 60px 0; }
+    .sec-head { max-width: 640px; margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(22px, 2.5vw, 31px); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .svc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; transition: all .18s; box-shadow: 0 1px 3px rgba(15,23,42,.03); }
+    .svc-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .svc-num { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+    .svc-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 7px; }
+    .svc-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+
+    /* Interactive Configurator + Booking Split */
+    .split-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 30px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    @media (max-width: 860px) { .split-box { grid-template-columns: 1fr; } }
+    .est-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 9px; cursor: pointer; transition: all .15s; }
+    .est-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 12.5px; font-weight: 700; }
+    .field input, .field select { padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none; }
+    .field input:focus, .field select:focus { border-color: var(--primary); background: #fff; }
+
+    /* FAQ */
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; background: none; border: none; padding: 15px 18px; text-align: right; font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-a { padding: 0 18px 15px; font-size: 13.5px; color: var(--muted); display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    footer { background: #0E1117; color: #94A3B8; padding: 34px 0; font-size: 13px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- FOX Agency Live Demo Banner -->
+  <div class="fox-ribbon">
+    <div class="container fox-ribbon-inner">
+      <span>هذا <strong>نموذج حي تفاعلي</strong> لموقع شركات وعيادات من تطوير <strong>FOX Agency</strong> — قابل للتخصيص الكامل لهوية نشاطك</span>
+      <div style="display:flex;gap:14px">
+        <a href="https://seka74.github.io/fox-agency/">العودة لبوابة FOX Agency</a>
+        <a href="https://wa.me/201558565832?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20FOX%20Agency%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%A7%D9%84%D9%84%D8%A7%D9%86%D8%AF%D9%8A%D9%86%D8%AC%20%D8%A8%D9%8A%D8%AF%D8%AC%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%89" target="_blank">اطلب موقعاً مماثلاً لمشروعك</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top"><span class="logo-mark">A</span> APEX Prime</a>
+      <nav class="nav-links">
+        <a href="#services">التخصصات</a>
+        <a href="#estimator">حاسبة التكلفة التفاعلية</a>
+        <a href="#booking">حجز موعد فوري</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <div style="display:flex;gap:8px">
+        <a class="btn btn-ghost" href="#estimator">احسب تكلفتك</a>
+        <a class="btn btn-primary" href="#booking">احجز استشارة الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">القاهرة الجديدة • الشيخ زايد • معتمد دولياً</span>
+          <h1>رعاية طبية وتجميلية بمعايير عالمية وتجربة حجز رقمية فورية</h1>
+          <p>نجمع بين أحدث تقنيات التشخيص ثلاثي الأبعاد ونخبة الاستشاريين لتقديم خطة علاجية دقيقة وواضحة التكلفة قبل زيارتك الأولى.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" style="padding:12px 22px" href="#booking">احجز موعدك في 30 ثانية</a>
+            <a class="btn btn-ghost" style="padding:12px 20px" href="#estimator">احسب تكلفة الباقة الآن</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./assets/hero-clinic.jpg" alt="مركز APEX Prime الطبي" />
+          <div class="float-stat">
+            <div><strong class="num">+14,200</strong><span>حالة ناجحة</span></div>
+            <div><strong class="num">4.9 / 5</strong><span>تقييم المراجعين</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="sec" id="services">
+      <div class="container">
+        <div class="sec-head">
+          <h2>أقسام متخصصة بإشراف استشاريين</h2>
+          <p>تصميم شبكي نظيف يوضح الخدمات والمزايا بوضوح تام دون تشتيت العميل.</p>
+        </div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <div class="svc-num num">01</div>
+            <h3>تجميل وتقويم الأسنان الرقمي</h3>
+            <p>تصميم الابتسامة ثلاثي الأبعاد، فينير إيماكس ألماني، وتقويم شفاف بأدق قياسات الكمبيوتر.</p>
+            <strong class="num" style="color:var(--primary)">يبدأ من 2,500 ج.م</strong>
+          </div>
+          <div class="svc-card">
+            <div class="svc-num num">02</div>
+            <h3>زراعة الأسنان الفورية</h3>
+            <p>غرسات سويسرية وألمانية بضمان مدى الحياة وتدخل جراحي دقيق بدون ألم.</p>
+            <strong class="num" style="color:var(--primary)">يبدأ من 9,500 ج.م</strong>
+          </div>
+          <div class="svc-card">
+            <div class="svc-num num">03</div>
+            <h3>الجلدية والليزر الطبي</h3>
+            <p>أجهزة ليزر معتمدة من FDA لجلسات نضارة البشرة وإزالة الشعر بأعلى معايير الأمان.</p>
+            <strong class="num" style="color:var(--primary)">يبدأ من 1,200 ج.م</strong>
+          </div>
+          <div class="svc-card">
+            <div class="svc-num num">04</div>
+            <h3>الكشف الشامل والتشخيص 3D</h3>
+            <p>فحص كامل بالأشعة الرقمية وخطة علاجية مكتوبة ومفصلة في نفس الزيارة.</p>
+            <strong class="num" style="color:var(--primary)">500 ج.م</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cost Estimator + Cloud Booking -->
+    <section class="sec" id="estimator">
+      <div class="container">
+        <div class="split-box">
+          <div>
+            <h2 style="font-size:22px;font-weight:800;margin-bottom:6px">حاسبة التكلفة التفاعلية</h2>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px">اختر الخدمات التي تحتاجها لمعرفة التكلفة التقديرية والمدة فوراً:</p>
+            <div id="estList">
+              <div class="est-item selected" data-price="500" data-name="كشف وتشخيص رقمي 3D"><span>كشف وتشخيص رقمي 3D</span><strong class="num">500 ج.م</strong></div>
+              <div class="est-item" data-price="1800" data-name="تبييض ليزر احترافي"><span>تبييض ليزر احترافي</span><strong class="num">1,800 ج.م</strong></div>
+              <div class="est-item" data-price="2500" data-name="جلسة تنظيف وتلميع عميق"><span>جلسة تنظيف وتلميع عميق</span><strong class="num">2,500 ج.م</strong></div>
+              <div class="est-item" data-price="9500" data-name="زراعة سن ألماني بالتركيبة"><span>زراعة سن ألماني بالتركيبة</span><strong class="num">9,500 ج.م</strong></div>
+              <div class="est-item" data-price="1200" data-name="جلسة نضارة وبلازما"><span>جلسة نضارة وبلازما</span><strong class="num">1,200 ج.م</strong></div>
+            </div>
+            <div style="margin-top:16px;padding:14px 16px;border-radius:10px;background:#0F172A;color:#fff;display:flex;justify-content:space-between;align-items:center">
+              <span>التكلفة التقديرية المختارة:</span>
+              <strong class="num" style="font-size:22px;color:#5EEAD4" id="estTotal">500 ج.م</strong>
+            </div>
+          </div>
+
+          <div id="booking">
+            <h2 style="font-size:22px;font-weight:800;margin-bottom:6px">احجز موعدك الآن</h2>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px">يصل الحجز فوراً للوحة الإدارة وواتساب الاستقبال لتأكيد الموعد.</p>
+            <form id="bookForm">
+              <div class="field"><label>الاسم بالكامل *</label><input id="bkName" required placeholder="مثال: كريم سامي" /></div>
+              <div class="field"><label>رقم الواتساب *</label><input id="bkPhone" required placeholder="01xxxxxxxxx" /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="field"><label>الفرع</label><select id="bkBranch"><option>التجمع الخامس</option><option>الشيخ زايد</option><option>المهندسين</option></select></div>
+                <div class="field"><label>الموعد المفضل</label><input id="bkDate" type="date" required /></div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;padding:12px;margin-top:6px" type="submit" id="bkBtn">تأكيد الحجز الفوري</button>
+            </form>
+            <div id="bkSuccess" style="display:none;background:var(--primary-soft);border:1px solid rgba(15,118,110,.3);border-radius:12px;padding:18px;text-align:center"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" style="padding-top:20px">
+      <div class="container" style="max-width:820px">
+        <div class="sec-head">
+          <h2>الأسئلة الشائعة</h2>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q" type="button">هل يمكن ربط هذا الموقع بنظام العيادة (FOX Clinic / FOX Dental)؟<span>+</span></button>
+          <div class="faq-a">نعم — أي حجز يتم من الموقع يظهر مباشرة في السحابة ويمكن سحبه تلقائياً في جدول مواعيد سيستم العيادة على جهاز الاستقبال.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">هل يناسب هذا التصميم شركات العقارات، الأكاديميات، أو مكاتب المحاماة؟<span>+</span></button>
+          <div class="faq-a">بالتأكيد — يتم تخصيص الألوان، التصوير، الحاسبة التفاعلية، ونموذج الحجز بالكامل ليتناسب مع هوية أي شركة أو مركز خدمي.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">كم تستغرق مدة تنفيذ وتسليم موقع مماثل لبراندك؟<span>+</span></button>
+          <div class="faq-a">من 72 ساعة حتى 5 أيام عمل شامل الدومين، الاستضافة، الربط السحابي، وإعداد SEO للظهور في جوجل.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span>© <span class="num">2026</span> APEX Prime (نموذج عرض تفاعلي) — تصميم وتطوير <strong style="color:#fff">FOX Agency</strong></span>
+      <a href="https://seka74.github.io/fox-agency/" style="color:#FDBA74;text-decoration:none;font-weight:700">اطلب موقعك من FOX Agency ←</a>
+    </div>
+  </footer>
+
+  <script>
+    const estItems = document.querySelectorAll('#estList .est-item');
+    function updateEst() {
+      let sum = 0;
+      estItems.forEach(el => { if (el.classList.contains('selected')) sum += Number(el.dataset.price || 0); });
+      document.getElementById('estTotal').textContent = sum.toLocaleString('en-US') + ' ج.م';
+      return sum;
+    }
+    estItems.forEach(el => el.addEventListener('click', () => { el.classList.toggle('selected'); updateEst(); }));
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    document.getElementById('bkDate').value = d.toISOString().slice(0, 10);
+
+    document.getElementById('bookForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('bkBtn');
+      btn.disabled = true; btn.textContent = 'جاري تسجيل الحجز...';
+      const selected = [...estItems].filter(x => x.classList.contains('selected')).map(x => x.dataset.name);
+      const total = updateEst();
+      const code = 'APX-' + Math.random().toString(16).slice(2, 7).toUpperCase();
+      const lead = {
+        code, name: document.getElementById('bkName').value.trim(),
+        phone: document.getElementById('bkPhone').value.trim(),
+        branch: document.getElementById('bkBranch').value,
+        date: document.getElementById('bkDate').value,
+        services: selected, estimate: total, created_at: new Date().toISOString()
+      };
+      try {
+        await fetch(`https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents/fox_landing_demo_leads/${code}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { id: { stringValue: code }, payload: { stringValue: JSON.stringify(lead) } } })
+        });
+      } catch {}
+      const wa = encodeURIComponent(`حجز تجريبي من ديمو اللاندينج بيدج:\nالكود: ${code}\nالاسم: ${lead.name}\nالفرع: ${lead.branch}\nالموعد: ${lead.date}\nالتقدير: ${total.toLocaleString('en-US')} ج.م`);
+      document.getElementById('bookForm').style.display = 'none';
+      const box = document.getElementById('bkSuccess');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <h3 style="color:var(--primary);margin-bottom:6px">تم تسجيل الحجز التجريبي بنجاح</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px">كود الحجز: <strong class="num">${code}</strong> — هذه بالضبط تجربة عميلك عندما يحجز على موقعك.</p>
+        <a class="btn btn-primary" href="https://wa.me/201558565832?text=${wa}" target="_blank">اختبر إرسال تأكيد واتساب الآن</a>
+      `;
+    });
+  </script>
+</body>
+</html>
