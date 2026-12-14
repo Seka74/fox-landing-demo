@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,6 +23,20 @@
       --accent: #D9480F;
       --shadow: 0 2px 8px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.05);
     }
+    [data-theme="dark"] {
+      --bg: #080B12;
+      --surface: #111622;
+      --surface-2: #171E2E;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1F2937;
+      --primary: #14B8A6;
+      --primary-dark: #0D9488;
+      --primary-soft: rgba(20,184,166,.14);
+      --shadow: 0 12px 32px rgba(0,0,0,.45);
+    }
+    [data-theme="dark"] .nav { background: rgba(11,15,23,.94); }
+    [data-theme="dark"] .field input, [data-theme="dark"] .field select { background: #161F30; border-color: #334155; color: #F8FAFC; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, h4 { font-family: 'Alexandria', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
@@ -120,6 +134,7 @@
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
       <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" id="ldThemeBtn" type="button">تبديل المظهر</button>
         <a class="btn btn-ghost" href="#estimator">احسب تكلفتك</a>
         <a class="btn btn-primary" href="#booking">احجز استشارة الآن</a>
       </div>
@@ -253,6 +268,13 @@
   </footer>
 
   <script>
+    const savedLd = localStorage.getItem('fox_ld_theme_v8') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedLd);
+    document.getElementById('ldThemeBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('fox_ld_theme_v8', next);
+    });
     const estItems = document.querySelectorAll('#estList .est-item');
     function updateEst() {
       let sum = 0;
