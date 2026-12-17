@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    *, *::before, *::after { box-sizing: border-box; }
+    input, select, textarea { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
+    @media (max-width: 768px) {
+      .container, .wrap { padding-left: 14px !important; padding-right: 14px !important; width: 100% !important; max-width: 100% !important; }
+      .hero-grid, .calc-grid, .grid-2, .grid-3, .svc-grid { grid-template-columns: 1fr !important; }
+      nav a.hide-sm { display: none !important; }
+    }
+  </style>
   <title>APEX Prime Medical | نموذج موقع شركات وعيادات — تطوير FOX Agency</title>
   <meta name="description" content="نموذج حي تفاعلي لموقع شركات وعيادات ولاندينج بيدج عالي التحويل من تطوير FOX Agency — يشمل حاسبة تسعير فورية ونظام حجز مواعيد سحابي." />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
